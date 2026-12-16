@@ -276,6 +276,9 @@ body:not(.mode-add) #upNext .mini .signed{font-size:clamp(.55rem,1vh,.75rem);pad
 /* Each box only as wide as its text */
 body:not(.mode-add) #upNext .mini-row{display:grid;grid-template-columns:1fr;width:100%}
 body:not(.mode-add) #upNext .mini{width:100%!important;padding-right:clamp(12px,1.2vw,18px)}
+/* Big clock fills the right side (sized by script to fit) */
+body:not(.mode-add) .bigclock{white-space:nowrap;max-width:100%;line-height:.95}
+body:not(.mode-add) .bigdate{font-size:clamp(1.2rem,min(3vw,5vh),4.5rem)}
 /* Left column sits a little in from the screen edge */
 body:not(.mode-add) header,body:not(.mode-add) #upNext{padding-left:clamp(16px,1.5vw,32px)}
 @media (max-width:760px){body:not(.mode-add) .flash{border-left:0;border-top:3px solid rgba(6,33,10,.25)}}
@@ -664,6 +667,7 @@ body:not(.mode-add) header,body:not(.mode-add) #upNext{padding-left:clamp(16px,1
       const dt = document.createElement("div"); dt.className = "bigdate";
       dt.textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" });
       flash.append(clk, dt);
+      requestAnimationFrame(fitAll);
     }
     if (current) flash.append(h2);
     if (note.textContent) flash.append(note);
@@ -727,6 +731,8 @@ body:not(.mode-add) header,body:not(.mode-add) #upNext{padding-left:clamp(16px,1
   function fitAll() {
     const w = window.innerWidth, h = window.innerHeight;
     const card = document.querySelector("#flash h2");
+    const bcl = $("bigClock");
+    if (bcl) fitText(bcl, Math.min($("flash").clientWidth * 0.3, h * 0.6), $("flash").clientHeight * 0.62);
     if (card) fitText(card, Math.min($("flash").clientWidth * 0.2, h * 0.3), $("flash").clientHeight * 0.62);
     if (!$("alert").hidden) fitText($("alertTitle"), Math.min(w * 0.12, h * 0.2), h * 0.42);
   }
