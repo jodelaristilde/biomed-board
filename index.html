@@ -276,6 +276,8 @@ body:not(.mode-add) #upNext .mini .signed{font-size:clamp(.55rem,1vh,.75rem);pad
 /* Each box only as wide as its text */
 body:not(.mode-add) #upNext .mini-row{display:grid;grid-template-columns:1fr;width:100%}
 body:not(.mode-add) #upNext .mini{width:100%!important;padding-right:clamp(12px,1.2vw,18px)}
+/* Left column sits a little in from the screen edge */
+body:not(.mode-add) header,body:not(.mode-add) #upNext{padding-left:clamp(16px,1.5vw,32px)}
 @media (max-width:760px){body:not(.mode-add) .flash{border-left:0;border-top:3px solid rgba(6,33,10,.25)}}
 @media (max-width:760px){
   body:not(.mode-add) .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto}
