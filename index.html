@@ -725,7 +725,7 @@ body:not(.mode-add) #upNext .mini{width:100%!important;padding-right:clamp(12px,
   function fitAll() {
     const w = window.innerWidth, h = window.innerHeight;
     const card = document.querySelector("#flash h2");
-    if (card) fitText(card, Math.min(w * 0.11, h * 0.18), $("flash").clientHeight * 0.5);
+    if (card) fitText(card, Math.min($("flash").clientWidth * 0.2, h * 0.3), $("flash").clientHeight * 0.62);
     if (!$("alert").hidden) fitText($("alertTitle"), Math.min(w * 0.12, h * 0.2), h * 0.42);
   }
   window.addEventListener("resize", () => requestAnimationFrame(fitAll));
