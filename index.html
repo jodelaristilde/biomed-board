@@ -249,6 +249,23 @@ body.mode-add .audio-btn{display:none}
 .flash .note,.alert .note{font-weight:700}
 .bigdate{font-weight:800}
 .flash h2,.alert h2{overflow-wrap:normal;word-break:normal;max-width:100%}
+/* Board layout: left column = name, date, sound button, then the day's events top to bottom; right = big card */
+body:not(.mode-add) .wrap{display:grid;grid-template-columns:clamp(220px,24vw,460px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(12px,1.6vw,28px);row-gap:clamp(10px,2vh,24px)}
+body:not(.mode-add) header{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+body:not(.mode-add) .brand h1{font-size:clamp(1.3rem,3.4vh,2.6rem)}
+body:not(.mode-add) .brand .date{font-size:clamp(.95rem,2.2vh,1.6rem);font-weight:700;color:var(--desk-ink)}
+body:not(.mode-add) #upNext{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+body:not(.mode-add) #upNext h3{font-size:clamp(.8rem,1.7vh,1.25rem);margin-bottom:clamp(6px,1.2vh,14px)}
+body:not(.mode-add) #upNext .mini-row{grid-template-columns:1fr}
+body:not(.mode-add) main{grid-column:2;grid-row:1 / span 2;min-height:0}
+body:not(.mode-add) #doneSec{display:none!important}
+.mini .signed{box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+@media (max-width:760px){
+  body:not(.mode-add) .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  body:not(.mode-add) main{grid-column:1;grid-row:2;min-height:50vh}
+  body:not(.mode-add) #upNext{grid-row:3;overflow:visible}
+  html:has(body:not(.mode-add)),body:not(.mode-add),body:not(.mode-add) .wrap{height:auto}
+}
 </style>
 </head>
 <body>
@@ -276,8 +293,8 @@ body.mode-add .audio-btn{display:none}
     </article>
   </main>
 
-  <section class="later" aria-labelledby="laterH">
-    <h3 id="laterH">Coming up today</h3>
+  <section class="later" id="upNext" aria-labelledby="laterH">
+    <h3 id="laterH">Events for the day</h3>
     <div class="mini-row" id="later"></div>
   </section>
 
