@@ -250,7 +250,7 @@ body.mode-add .audio-btn{display:none}
 .bigdate{font-weight:800}
 .flash h2,.alert h2{overflow-wrap:normal;word-break:normal;max-width:100%}
 /* Board layout: left column = name, date, sound button, then the day's events top to bottom; right = big card */
-body:not(.mode-add) .wrap{display:grid;grid-template-columns:clamp(220px,24vw,460px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(12px,1.6vw,28px);row-gap:clamp(10px,2vh,24px)}
+body:not(.mode-add) .wrap{display:grid;grid-template-columns:fit-content(32vw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(10px,1vw,18px);row-gap:clamp(10px,2vh,24px)}
 body:not(.mode-add) header{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
 body:not(.mode-add) .brand h1{font-size:clamp(1.3rem,3.4vh,2.6rem)}
 body:not(.mode-add) .brand .date{font-size:clamp(.95rem,2.2vh,1.6rem);font-weight:700;color:var(--desk-ink)}
@@ -274,7 +274,7 @@ body:not(.mode-add) #upNext .mini .t{font-size:clamp(.65rem,1.2vh,.95rem)}
 body:not(.mode-add) #upNext .mini .n{font-size:clamp(.8rem,1.6vh,1.25rem);line-height:1.15}
 body:not(.mode-add) #upNext .mini .signed{font-size:clamp(.55rem,1vh,.75rem);padding:0 6px;margin-top:3px}
 /* Each box only as wide as its text */
-body:not(.mode-add) #upNext .mini-row{display:grid;grid-template-columns:1fr;width:max-content;max-width:100%}
+body:not(.mode-add) #upNext .mini-row{display:grid;grid-template-columns:1fr;width:100%}
 body:not(.mode-add) #upNext .mini{width:100%!important;padding-right:clamp(12px,1.2vw,18px)}
 @media (max-width:760px){body:not(.mode-add) .flash{border-left:0;border-top:3px solid rgba(6,33,10,.25)}}
 @media (max-width:760px){
