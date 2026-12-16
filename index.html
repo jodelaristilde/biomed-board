@@ -267,6 +267,12 @@ body:not(.mode-add) .flash{box-shadow:none;border-radius:0;background:transparen
 body:not(.mode-add) .audio-btn{background:var(--card-ink);color:var(--card)}
 body:not(.mode-add) .audio-btn.off{background:transparent;color:var(--card-ink);border-color:rgba(6,33,10,.45)}
 body:not(.mode-add) #upNext .mini{box-shadow:0 2px 6px rgba(6,33,10,.25)}
+/* Smaller event boxes in the left column */
+body:not(.mode-add) #upNext .mini-row{gap:clamp(4px,.7vh,8px)}
+body:not(.mode-add) #upNext .mini{padding:clamp(4px,.7vh,9px) clamp(8px,.8vw,12px);border-radius:6px}
+body:not(.mode-add) #upNext .mini .t{font-size:clamp(.65rem,1.2vh,.95rem)}
+body:not(.mode-add) #upNext .mini .n{font-size:clamp(.8rem,1.6vh,1.25rem);line-height:1.15}
+body:not(.mode-add) #upNext .mini .signed{font-size:clamp(.55rem,1vh,.75rem);padding:0 6px;margin-top:3px}
 @media (max-width:760px){body:not(.mode-add) .flash{border-left:0;border-top:3px solid rgba(6,33,10,.25)}}
 @media (max-width:760px){
   body:not(.mode-add) .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto}
